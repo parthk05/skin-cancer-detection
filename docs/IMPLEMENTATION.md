@@ -32,7 +32,7 @@ Class order everywhere: `CLASSES = ["akiec", "bcc", "bkl", "df", "mel", "nv", "v
 
 | Step | Task | Files |
 |---|---|---|
-| 1.1 | Kaggle account + phone verification + API token at `%USERPROFILE%\.kaggle\kaggle.json` (`KAGGLE.md` K.1–K.2). **Never commit it.** | – |
+| 1.1 | Kaggle account + phone verification + API token at `%USERPROFILE%\.kaggle\access_token` or `kaggle.json` (`KAGGLE.md` K.1–K.2). **Never commit it.** | – |
 | 1.2 | `scripts/download_data.py`: download `kmader/skin-cancer-mnist-ham10000` into `data/raw/` and unzip it (a few GB, needed locally for EDA, splits, Grad-CAM and demo examples). Skip the download if the files already exist. | `scripts/download_data.py` |
 | 1.3 | `build_image_index(image_root)`: search recursively for `*.jpg` → `{image_id: path}`. **Keep only the first copy of each `image_id`**, because the Kaggle copy also has lowercase duplicate folders. Assert exactly 10,015 unique ids. Works for both `data/raw` and `/kaggle/input/...`. | `src/data.py` (`build_image_index`) |
 | 1.4 | EDA notebook, part A, **tables**: rows and nulls per column; images per class (count and %); unique `lesion_id`s; images-per-lesion distribution; `dx_type` breakdown | `notebooks/01_eda.ipynb` |

@@ -21,7 +21,7 @@ without changes. Only the config paths differ.
 | Step | Task |
 |---|---|
 | K.1 | Create a Kaggle account and **verify your phone number**. Without this you get no GPU and no internet inside notebooks. |
-| K.2 | Account → Settings → API → *Create New Token* → save `kaggle.json` to `%USERPROFILE%\.kaggle\kaggle.json`. Never commit it. |
+| K.2 | Account → Settings → API → *Create New Token* → save the token to `%USERPROFILE%\.kaggle\access_token` (or the older `kaggle.json` file). Never commit it. |
 | K.3 | Push this repo to GitHub. With a **public** repo, a plain `git clone` works. With a **private** repo, store a GitHub token in Kaggle *Add-ons → Secrets* as `GITHUB_TOKEN` and clone with it. |
 | K.4 | Create the notebook `skin-cancer-train` with Accelerator **GPU T4 x2** (or P100), Internet **On**, and the input dataset **`kmader/skin-cancer-mnist-ham10000`** added |
 
@@ -36,7 +36,8 @@ without changes. Only the config paths differ.
 
 ⚠️ This Kaggle dataset **also contains lowercase duplicate folders** (`ham10000_images_part_1/2`).
 `build_image_index` must index by `image_id` and **ignore duplicates**, then assert exactly
-10,015 unique images.
+10,015 unique images. (On Windows, folder names ignore case, so the local download shows only
+one copy, about 2.8 GB. Check the Kaggle mount in step 5.4.)
 
 `/kaggle/input` is read-only. `/kaggle/working` holds about 20 GB and is the only place whose
 contents are kept.

@@ -49,7 +49,7 @@ Every change to code, commands, layout or a decision updates the docs **in the s
 
 ## Current status
 
-Phase 0 (environment) is done. Next: Phase 1 (download + EDA), which needs a Kaggle API token.
+Phases 0 (environment) and 1 (download + EDA, `notebooks/01_eda.ipynb`) are done. Next: Phase 2 (lesion-level split).
 
 ## Non-negotiable ML rules for this repo
 
@@ -106,7 +106,8 @@ python -m venv .venv; .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
 
 # data
-python -m scripts.download_data          # needs Kaggle API token
+python -m scripts.download_data          # token in ~/.kaggle/ (access_token or kaggle.json)
+jupyter notebook notebooks/01_eda.ipynb  # data exploration
 python -m scripts.make_splits            # writes data/splits/{train,val,test}.csv
 python -m scripts.preprocess             # optional: cache resized images
 

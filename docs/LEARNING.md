@@ -34,3 +34,10 @@ able to explain it in an interview.
 - **Seeds:** training uses randomness (weight init, shuffling, augmentation). A fixed seed makes runs
   repeatable, which matters when comparing Exp A with Exp B. GPU runs can still differ slightly.
 - **Self-check:** why is the class order defined in only one place?
+
+### Phase 1: exploring the data
+- **Class imbalance:** 67% of images are moles, so accuracy rewards ignoring rare classes.
+- **Images vs lesions:** photos of one lesion are near-copies, so they are not independent samples.
+- **Label leakage from metadata:** a column that depends on the answer (`dx_type`) makes a model
+  look good in testing and be useless in real use.
+- **Self-check:** why could ruler marks or dark corners make a model look better than it is?

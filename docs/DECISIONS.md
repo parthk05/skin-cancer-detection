@@ -53,4 +53,10 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - Consequence: Versions can differ between PC and Kaggle. Record Kaggle's torch and timm versions
   in the runs log, and check that a checkpoint trained there loads locally.
 
+**D10: Commit the EDA notebook with its outputs; never feed `dx_type` to a model** · 2026-12-15 · Accepted
+- Outputs: the plots and sample images are readable on GitHub. HAM10000 is CC BY-NC 4.0, so the
+  notebook credits it. The notebook is about 3 MB.
+- `dx_type`: how a diagnosis was confirmed depends on the diagnosis (all `mel` are biopsies), so
+  using it as an input would leak the label.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->
