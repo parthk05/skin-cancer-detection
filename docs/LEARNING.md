@@ -41,3 +41,10 @@ able to explain it in an interview.
 - **Label leakage from metadata:** a column that depends on the answer (`dx_type`) makes a model
   look good in testing and be useless in real use.
 - **Self-check:** why could ruler marks or dark corners make a model look better than it is?
+
+### Phase 2: splitting
+- **Train** fits the weights. **Validation** guides choices (best epoch, settings). **Test** gives one
+  final, unbiased score. Choosing by test score turns it into a second validation set.
+- **Grouped split:** all photos of a lesion stay together (here 36.1% of test images would have leaked).
+- **Stratified split:** each set keeps the same class mix.
+- **Self-check:** with only 11 `df` lesions in test, how much does one mistake move `df` recall?

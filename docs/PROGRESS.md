@@ -17,8 +17,12 @@ Done 2026-12-15: 10,015 images / 7,470 lesions, 6 tests pass. 1.1 open: the toke
 `access_token.txt`; rename it to `access_token` (needed for Phase 5).
 
 ## Phase 2: Split
-- [ ] 2.1 lesion table  - [ ] 2.2 grouped stratified split  - [ ] 2.3 split CSVs
-- [ ] 2.4 summary  - [ ] 2.5 leakage test passes  - [ ] 2.6 (opt) leak-size experiment
+- [x] 2.1 lesion table  - [x] 2.2 grouped stratified split  - [x] 2.3 split CSVs
+- [x] 2.4 summary  - [x] 2.5 leakage test passes  - [x] 2.6 (opt) leak-size experiment
+
+Done 2026-12-15 (seed 42), 12 tests pass. Images 6981 / 1532 / 1502, lesions 5229 / 1120 / 1121,
+mel images 773 / 173 / 167. A random image split would put 36.1% of test images next to a
+sibling in train; ours: 0%.
 
 ## Phase 3: Dataset & transforms
 - [ ] 3.1 (opt) preprocess cache  - [ ] 3.2 Dataset  - [ ] 3.3 transforms  - [ ] 3.4 loaders

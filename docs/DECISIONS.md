@@ -59,4 +59,10 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - `dx_type`: how a diagnosis was confirmed depends on the diagnosis (all `mel` are biopsies), so
   using it as an input would leak the label.
 
+**D11: Split with two `train_test_split` calls on the lesion table** · 2026-12-15 · Accepted
+- Why: One row per lesion, stratified by `dx`, is easy to read and gives exact 70/15/15 by lesion.
+  Image shares come out close (69.7 / 15.3 / 15.0) with class mix within 0.6 points.
+- Alternative: `StratifiedGroupKFold` (kept for the optional cross-validation in Phase 9).
+- The CSVs are frozen from now on.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->
