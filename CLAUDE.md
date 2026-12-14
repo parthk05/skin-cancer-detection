@@ -50,7 +50,8 @@ Every change to code, commands, layout or a decision updates the docs **in the s
 ## Current status
 
 Phases 0 (environment) and 1 (download + EDA, `notebooks/01_eda.ipynb`) are done. Phase 2 (lesion-level split) is done: `data/splits/*.csv` are frozen, don't regenerate them.
-Next: Phase 3 (Dataset + transforms).
+Phase 3 (Dataset + transforms, `src/data.py`) is done.
+Next: Phase 4 (model + training loop).
 
 ## Non-negotiable ML rules for this repo
 
@@ -110,7 +111,7 @@ pip install -r requirements.txt --extra-index-url https://download.pytorch.org/w
 python -m scripts.download_data          # token in ~/.kaggle/ (access_token or kaggle.json)
 jupyter notebook notebooks/01_eda.ipynb  # data exploration
 python -m scripts.make_splits            # already done; refuses to overwrite without --force
-python -m scripts.preprocess             # optional: cache resized images
+python -m scripts.preprocess             # cache 256px copies in data/processed/ (~4x faster loading)
 
 # train / evaluate
 python -m src.train --config configs/local/weighted.yaml --fast-dev-run   # local CPU smoke test

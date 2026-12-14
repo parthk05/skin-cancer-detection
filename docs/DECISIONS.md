@@ -65,4 +65,11 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - Alternative: `StratifiedGroupKFold` (kept for the optional cross-validation in Phase 9).
 - The CSVs are frozen from now on.
 
+**D12: Cache 256px copies; keep rotation's black corners** · 2026-12-15 · Accepted
+- Cache: `scripts/preprocess.py` uses the same `Resize(256)` as val/test and saves JPEG quality 95.
+  Loading is about 4x faster locally. Kaggle can use the originals or build the cache once.
+- Caveat: cached and original pixels differ very slightly (JPEG re-compression).
+- Black corners from `RandomRotation(20)` are left in: simple, and dermoscopy images often have
+  dark borders already. Revisit if Grad-CAM shows the model looking at corners.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->
