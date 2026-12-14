@@ -38,7 +38,7 @@ originals (CPU, 0 workers).
 Done 2026-12-15: 25 tests pass; `--fast-dev-run` works on CPU for A and B.
 
 ## Phase 5: Experiments (on Kaggle GPU)
-- [x] 5.1 configs A/B  - [ ] 5.2 GitHub + Kaggle notebook  - [ ] 5.3 kaggle_train.ipynb
+- [x] 5.1 configs A/B  - [x] 5.2 GitHub + Kaggle notebook  - [x] 5.3 kaggle_train.ipynb
 - [ ] 5.4 Kaggle smoke test  - [ ] 5.5 Exp A  - [ ] 5.6 Exp B
 - [ ] 5.7 learning curves  - [ ] 5.8 recorded
 

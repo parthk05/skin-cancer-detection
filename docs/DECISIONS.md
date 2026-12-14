@@ -82,4 +82,10 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - Why: B's loss is class-weighted and A's isn't, so the two loss values are on different scales.
   Model selection uses val balanced accuracy in both.
 
+**D15: Start Kaggle runs from the PC with `scripts/kaggle_run.py`** · 2026-12-15 · Accepted
+- Why: No manual notebook setup, and the settings are recorded in code. The username comes from the
+  login, so it isn't in the repo. Notebooks are private.
+- A and B run one after the other in one session, so they share a commit and GPU type.
+- Accelerator: T4, because current PyTorch builds no longer support the P100.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

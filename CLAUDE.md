@@ -92,7 +92,7 @@ configs/            base.yaml + {local,kaggle}/{env,baseline,weighted}.yaml (env
 data/               raw/ and processed/ gitignored; splits/*.csv COMMITTED
 notebooks/          01_eda, 02_results, 03_gradcam (local), kaggle_train (runs on Kaggle GPU)
 src/                importable code: config, data, split, model, train, evaluate, gradcam, utils
-scripts/            CLI entry points: download_data, make_splits, preprocess
+scripts/            CLI entry points: download_data, make_splits, preprocess, kaggle_run
 app/                Gradio demo (app.py)
 tests/              pytest: split leakage, dataset shapes, label mapping
 runs/               (gitignored) one folder per experiment: config, checkpoints, metrics, plots
@@ -116,9 +116,10 @@ python -m scripts.preprocess             # cache 256px copies in data/processed/
 
 # train / evaluate
 python -m src.train --config configs/local/weighted.yaml --fast-dev-run   # local CPU smoke test
-# full training runs on Kaggle (notebooks/kaggle_train.ipynb):
-#   python -m src.train --config configs/kaggle/weighted.yaml
-kaggle kernels output <user>/skin-cancer-train -p runs/                   # pull results back
+# full training runs on Kaggle (push to GitHub first; see docs/KAGGLE.md):
+python -m scripts.kaggle_run --smoke                                      # setup check
+python -m scripts.kaggle_run                                              # experiments A and B
+kaggle kernels output <user>/skin-cancer-train -p kaggle_output           # pull results back
 python -m src.evaluate --run runs/<run_name> --split val
 
 # demo & tests
