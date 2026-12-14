@@ -1,0 +1,14 @@
+# Shared by every run. Environment files add paths; experiment files add what is being tested.
+model: efficientnet_b0
+pretrained: true
+drop_rate: 0.2
+img_size: 224
+batch_size: 32
+epochs: 20
+lr: 0.0003
+weight_decay: 0.0001
+warmup_epochs: 1
+patience: 5              # stop after this many epochs without a better val balanced accuracy
+label_smoothing: 0.0
+class_weights: true
+seed: 42

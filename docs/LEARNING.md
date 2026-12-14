@@ -57,3 +57,16 @@ able to explain it in an interview.
   "up", so flips keep the label true. Val/test stay fixed so scores are comparable.
 - **Dataset vs DataLoader:** the Dataset returns one example; the DataLoader shuffles and batches.
 - **Self-check:** why would a strong hue change be a bad augmentation here?
+
+### Phase 4: model and training
+- **Transfer learning:** the pretrained layers already detect edges, colours and textures. We replace
+  only the 1000-class head with a 7-class one, then fine-tune everything.
+- **Logits → softmax → cross-entropy:** raw scores become probabilities; the loss is high when the
+  true class gets a low probability. An unsure 7-class model scores about ln(7) = 1.95, a useful
+  sanity check (ours started at 5.4 because of the head's initial weights).
+- **One training step:** forward → loss → `backward()` (gradients) → `step()` (update weights).
+- **Learning rate schedule:** start small (warm-up), then decay along a cosine curve.
+- **`model.train()` vs `model.eval()`:** dropout and batch-norm behave differently in each.
+- **Checkpoints:** `best.pt` is for evaluation and the demo; `last.pt` also stores the optimiser so
+  training can resume.
+- **Self-check:** why is early stopping based on validation and not on training loss?

@@ -61,9 +61,13 @@ print(torch.cuda.is_available(), torch.cuda.get_device_name(0))
 # Cell 4: train (one run per notebook version keeps things clean)
 !python -m src.train --config configs/kaggle/weighted.yaml
 
-# Cell 5: copy results to the output root so they are easy to download
-!cp -r runs /kaggle/working/
+# Results are already in /kaggle/working/runs/ (output_dir in configs/kaggle/env.yaml)
+!ls -lh /kaggle/working/runs/*
 ```
+
+**Resuming a cut-off run:** a new session starts with an empty `/kaggle/working`. Attach the
+earlier notebook version's output as an input, copy its run folder to
+`/kaggle/working/runs/<run_name>/`, then add `--resume`.
 
 ## 5. Running a training job
 

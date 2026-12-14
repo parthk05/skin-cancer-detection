@@ -51,7 +51,8 @@ Every change to code, commands, layout or a decision updates the docs **in the s
 
 Phases 0 (environment) and 1 (download + EDA, `notebooks/01_eda.ipynb`) are done. Phase 2 (lesion-level split) is done: `data/splits/*.csv` are frozen, don't regenerate them.
 Phase 3 (Dataset + transforms, `src/data.py`) is done.
-Next: Phase 4 (model + training loop).
+Phase 4 (model + training loop, `src/model.py`, `src/train.py`, `configs/`) is done.
+Next: Phase 5 (Experiments A and B on Kaggle).
 
 ## Non-negotiable ML rules for this repo
 
@@ -74,7 +75,7 @@ Next: Phase 4 (model + training loop).
   locally on CPU. Run full training on Kaggle, with the code pulled from GitHub and the dataset
   attached as `kmader/skin-cancer-mnist-ham10000`.
 - The code must run unchanged on both: **only config paths differ**
-  (`configs/local/*.yaml` vs `configs/kaggle/*.yaml`, both extending `configs/base.yaml`).
+  (`configs/local/env.yaml` vs `configs/kaggle/env.yaml`, both extending `configs/base.yaml`).
 - Kaggle realities to keep in mind:
   - `/kaggle/input` is read-only. Write outputs to `/kaggle/working/runs/`.
   - The dataset has duplicate lowercase image folders, so deduplicate by `image_id`.
@@ -87,7 +88,7 @@ Next: Phase 4 (model + training loop).
 ## Repository layout (target)
 
 ```
-configs/            base.yaml + local/{baseline,weighted}.yaml + kaggle/{baseline,weighted}.yaml
+configs/            base.yaml + {local,kaggle}/{env,baseline,weighted}.yaml (env.yaml = paths, workers)
 data/               raw/ and processed/ gitignored; splits/*.csv COMMITTED
 notebooks/          01_eda, 02_results, 03_gradcam (local), kaggle_train (runs on Kaggle GPU)
 src/                importable code: config, data, split, model, train, evaluate, gradcam, utils

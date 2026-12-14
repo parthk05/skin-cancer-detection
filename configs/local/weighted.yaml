@@ -1,0 +1,4 @@
+extends: env.yaml
+# Exp B: class-weighted loss (main model)
+run_name: exp_b_weighted
+class_weights: true
