@@ -72,4 +72,14 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - Black corners from `RandomRotation(20)` are left in: simple, and dermoscopy images often have
   dark borders already. Revisit if Grad-CAM shows the model looking at corners.
 
+**D13: Small-weight init for the new output layer** · 2026-12-15 · Accepted
+- Context: timm starts EfficientNet's new head with large weights (std 0.22). The untrained loss
+  was 5.4 instead of about ln(7) = 1.95.
+- Choice: truncated normal, std 0.02, zero bias (untrained loss 1.8). Applies to A and B alike.
+- Evidence (320-image CPU debug run, 4 epochs, one seed): val bal-acc 0.24 → 0.41. Not a project result.
+
+**D14: Compare A and B by metrics, not by validation loss** · 2026-12-15 · Accepted
+- Why: B's loss is class-weighted and A's isn't, so the two loss values are on different scales.
+  Model selection uses val balanced accuracy in both.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

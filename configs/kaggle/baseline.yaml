@@ -1,0 +1,4 @@
+extends: env.yaml
+# Exp A: baseline without class weights
+run_name: exp_a_baseline
+class_weights: false

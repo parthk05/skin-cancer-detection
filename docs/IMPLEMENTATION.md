@@ -95,7 +95,7 @@ train vs eval mode, checkpoints.
 
 | Step | Task | Files |
 |---|---|---|
-| 4.1 | `build_model(name, num_classes=7, pretrained=True, drop_rate=0.2)` → `timm.create_model(...)`. Print the parameter count and the classifier layer name. | `src/model.py` |
+| 4.1 | `build_model(name, num_classes=7, pretrained=True, drop_rate=0.2)` → `timm.create_model(...)`. Re-initialise the new head with small weights (D13). `train.py` prints the parameter count. | `src/model.py` |
 | 4.2 | `compute_class_weights(train_df)`: `w = 1/count`, then `w = w / w.sum() * n_classes` (the starter code). **Training split only.** | `src/train.py` or `src/utils.py` |
 | 4.3 | Loss: `nn.CrossEntropyLoss(weight=w if cfg.class_weights else None, label_smoothing=cfg.label_smoothing)` | `src/train.py` |
 | 4.4 | Optimiser `AdamW(lr=3e-4, weight_decay=1e-4)`; scheduler: cosine with 1 warm-up epoch | `src/train.py` |
@@ -103,7 +103,7 @@ train vs eval mode, checkpoints.
 | 4.6 | `evaluate_epoch(model, loader, device)`: `model.eval()` + `torch.no_grad()`; collects `y_true`, `y_pred` and `probs`. Returns loss, accuracy, **balanced accuracy** and mel recall. | `src/train.py` (reused by `evaluate.py`) |
 | 4.7 | Main loop: for each epoch, train → validate → append a row to `history.csv` → if val balanced-acc improved, save `best.pt` → early-stop after `patience` epochs without improvement. Always save `last.pt` (for resuming). | `src/train.py` |
 | 4.8 | CLI: `--config`, `--fast-dev-run` (2 batches per split, 1 epoch), `--resume`. Copy the config into `runs/<name>/config.yaml`. | `src/train.py` |
-| 4.9 | `configs/base.yaml`: `model, img_size, batch_size=32, epochs=20, lr, weight_decay, patience=5, class_weights, label_smoothing=0.0, seed=42, run_name`. Environment configs set only `image_root` (local: `data/processed`), `metadata_csv`, `output_dir`, `num_workers` and `batch_size`, and use `extends: base.yaml` (merged by `load_config`). Local: `data/processed`, `runs/`, 0 workers. Kaggle: `/kaggle/input/skin-cancer-mnist-ham10000`, `/kaggle/working/runs`, 2–4 workers, batch 64. | `configs/base.yaml`, `configs/local/`, `configs/kaggle/` |
+| 4.9 | `configs/base.yaml`: `model, img_size, batch_size=32, epochs=20, lr, weight_decay, patience=5, class_weights, label_smoothing=0.0, seed=42, run_name`. Each `env.yaml` sets only `image_root`, `output_dir`, `num_workers` and (Kaggle) `batch_size`, and extends `base.yaml`. `baseline.yaml` / `weighted.yaml` extend `env.yaml`. No metadata path is needed: the split CSVs carry the metadata. Local: `data/processed`, `runs/`, 0 workers. Kaggle: `/kaggle/input/skin-cancer-mnist-ham10000`, `/kaggle/working/runs`, 2–4 workers, batch 64. | `configs/base.yaml`, `configs/local/`, `configs/kaggle/` |
 | 4.10 | `--resume` loads `last.pt` (model, optimizer, scheduler, scaler, epoch, best metric) so that a run cut off by Kaggle's 12 h limit can continue | `src/train.py` |
 
 **Done when:** `python -m src.train --config configs/weighted.yaml --fast-dev-run` finishes on

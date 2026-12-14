@@ -32,12 +32,14 @@ Done 2026-12-15: 18 tests pass. Cache is 243 MB; val loading 311 images/s vs 71 
 originals (CPU, 0 workers).
 
 ## Phase 4: Model & training loop
-- [ ] 4.1 model  - [ ] 4.2 class weights  - [ ] 4.3 loss  - [ ] 4.4 optim/sched
-- [ ] 4.5 train epoch  - [ ] 4.6 eval epoch  - [ ] 4.7 main loop + checkpoints
-- [ ] 4.8 CLI + fast-dev-run  - [ ] 4.9 configs (base/local/kaggle)  - [ ] 4.10 resume
+- [x] 4.1 model  - [x] 4.2 class weights  - [x] 4.3 loss  - [x] 4.4 optim/sched
+- [x] 4.5 train epoch  - [x] 4.6 eval epoch  - [x] 4.7 main loop + checkpoints
+- [x] 4.8 CLI + fast-dev-run  - [x] 4.9 configs (base/local/kaggle)  - [x] 4.10 resume
+
+Done 2026-12-15: 25 tests pass; `--fast-dev-run` works on CPU for A and B.
 
 ## Phase 5: Experiments (on Kaggle GPU)
-- [ ] 5.1 configs A/B  - [ ] 5.2 GitHub + Kaggle notebook  - [ ] 5.3 kaggle_train.ipynb
+- [x] 5.1 configs A/B  - [ ] 5.2 GitHub + Kaggle notebook  - [ ] 5.3 kaggle_train.ipynb
 - [ ] 5.4 Kaggle smoke test  - [ ] 5.5 Exp A  - [ ] 5.6 Exp B
 - [ ] 5.7 learning curves  - [ ] 5.8 recorded
 
