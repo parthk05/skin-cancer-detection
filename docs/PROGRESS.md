@@ -25,8 +25,11 @@ mel images 773 / 173 / 167. A random image split would put 36.1% of test images 
 sibling in train; ours: 0%.
 
 ## Phase 3: Dataset & transforms
-- [ ] 3.1 (opt) preprocess cache  - [ ] 3.2 Dataset  - [ ] 3.3 transforms  - [ ] 3.4 loaders
-- [ ] 3.5 subset mode  - [ ] 3.6 augmentation preview  - [ ] 3.7 tests
+- [x] 3.1 (opt) preprocess cache  - [x] 3.2 Dataset  - [x] 3.3 transforms  - [x] 3.4 loaders
+- [x] 3.5 subset mode  - [x] 3.6 augmentation preview  - [x] 3.7 tests
+
+Done 2026-12-15: 18 tests pass. Cache is 243 MB; val loading 311 images/s vs 71 from the
+originals (CPU, 0 workers).
 
 ## Phase 4: Model & training loop
 - [ ] 4.1 model  - [ ] 4.2 class weights  - [ ] 4.3 loss  - [ ] 4.4 optim/sched

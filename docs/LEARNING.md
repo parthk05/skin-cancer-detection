@@ -48,3 +48,12 @@ able to explain it in an interview.
 - **Grouped split:** all photos of a lesion stay together (here 36.1% of test images would have leaked).
 - **Stratified split:** each set keeps the same class mix.
 - **Self-check:** with only 11 `df` lesions in test, how much does one mistake move `df` recall?
+
+### Phase 3: preparing images
+- **Tensor:** an image becomes numbers shaped (channels, height, width) = (3, 224, 224).
+- **Normalisation:** subtract ImageNet's mean and divide by its std, matching what the pretrained
+  weights saw.
+- **Augmentation:** random flips, rotations and brightness changes on *train only*. A lesion has no
+  "up", so flips keep the label true. Val/test stay fixed so scores are comparable.
+- **Dataset vs DataLoader:** the Dataset returns one example; the DataLoader shuffles and batches.
+- **Self-check:** why would a strong hue change be a bad augmentation here?
