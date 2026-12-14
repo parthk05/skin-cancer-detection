@@ -1,0 +1,36 @@
+# Learning Map
+
+The ML concepts this project teaches, by phase. For each one: understand it, use it, and be
+able to explain it in an interview.
+
+| Phase | Concepts | Self-check question |
+|---|---|---|
+| 1 EDA | class imbalance, label distribution, metadata, near-duplicates | Why does a model that always says "mole" get about 67% accuracy? |
+| 2 Split | train/val/test roles, data leakage, grouped & stratified splits | What exactly would leak if photos of one lesion were in both train and test? |
+| 3 Data | tensors (C,H,W), normalisation, augmentation, Dataset/DataLoader, batching | Why do we augment train but not val/test? |
+| 4 Model | transfer learning, feature extractor vs head, logits, softmax, cross-entropy, backprop, AdamW, LR schedule, train/eval mode | What does the pretrained backbone already "know", and what does fine-tuning change? |
+| 4 Imbalance | class weights, how weights change the gradient | What happens to the loss when a weighted model misclassifies a `df` image vs an `nv` image? |
+| 5 Experiments | controlled comparison, learning curves, overfitting, early stopping | Why change only one thing between Exp A and Exp B? |
+| 6 Evaluation | confusion matrix, precision, recall (sensitivity), specificity, F1, balanced accuracy, ROC-AUC, thresholds | In cancer screening, why is a missed melanoma worse than a false alarm? |
+| 7 Grad-CAM | feature maps, gradients with respect to activations, saliency limits, shortcut learning | Does a heatmap on the lesion prove the model is right? |
+| 8 Demo | inference vs training, preprocessing parity, model serialisation | What breaks if the demo resizes images differently from training? |
+| 9 Further | multimodal fusion, TTA, model capacity, cross-validation | Why might `localization` help predict the class? |
+
+## Recommended reading (short)
+- PyTorch "Training a Classifier" tutorial, for the shape of a training loop.
+- timm docs: `create_model` and fine-tuning.
+- scikit-learn user guide: Metrics → classification metrics (balanced accuracy, confusion matrix).
+- Grad-CAM paper (Selvaraju et al., 2017), sections 1–3.
+- Tschandl et al., 2018: the HAM10000 dataset paper.
+
+---
+
+## Notes & Q&A log
+<!-- Add questions, answers and "aha" moments here as you go. -->
+
+### Phase 0: environment
+- **Virtual environment:** a private folder of packages for one project, so upgrades elsewhere can't break it.
+- **Pinned versions:** `torch==2.15.0` means a reinstall gives the same library, so results stay comparable.
+- **Seeds:** training uses randomness (weight init, shuffling, augmentation). A fixed seed makes runs
+  repeatable, which matters when comparing Exp A with Exp B. GPU runs can still differ slightly.
+- **Self-check:** why is the class order defined in only one place?
