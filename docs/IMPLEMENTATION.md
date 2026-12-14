@@ -56,7 +56,7 @@ now, because they matter in Phase 9.
 |---|---|---|
 | 2.1 | Build a **lesion-level table**: one row per `lesion_id` with its `dx`. Check that every lesion has exactly one `dx`. | `src/split.py` |
 | 2.2 | Split the *lesions* with `StratifiedGroupKFold` (sklearn), or with `train_test_split(stratify=dx)` on the lesion table: 70 / 15 / 15, `seed=42` | `src/split.py` (`make_splits(meta, seed, ratios)`) |
-| 2.3 | Map the lesions back to images and write `data/splits/train.csv`, `val.csv` and `test.csv` (all metadata columns plus `label`, with **no absolute paths**: paths are resolved at load time from `image_id` + the config's `image_root`). **Commit these CSVs** so Kaggle uses the identical split. | `scripts/make_splits.py` |
+| 2.3 | Map the lesions back to images and write `data/splits/train.csv`, `val.csv` and `test.csv` (all metadata columns plus `label`, with **no absolute paths**: paths are resolved at load time from `image_id` + the config's `image_root`). **Commit these CSVs** so Kaggle uses the identical split. Refuses to overwrite existing files without `--force`. | `scripts/make_splits.py` |
 | 2.4 | Print a summary table: images and lesions per split per class. Check that every class appears in every split. | same |
 | 2.5 | `tests/test_split.py`: (a) no `lesion_id` is in two splits, (b) no `image_id` is in two splits, (c) the splits together are exactly all 10,015 images, (d) class proportions are within about 2% of the overall proportions | `tests/test_split.py` |
 | 2.6 | **Learning experiment (optional, 10 min):** write down how many test images have a "sibling" photo in train under a *random image split*. This number is the size of the leak. | notebook cell |
