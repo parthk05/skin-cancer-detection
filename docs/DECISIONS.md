@@ -1,0 +1,62 @@
+# Decision Log
+
+Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alternatives considered.
+
+---
+
+**D1: Backbone: EfficientNet-B0 (timm, ImageNet-pretrained)** · 2026-12-15 · Accepted
+- Context: Limited compute (no local GPU), and the goal is learning.
+- Choice: `timm.create_model("efficientnet_b0", pretrained=True, num_classes=7)`.
+- Why: about 5M params, fast to fine-tune on a free T4, strong ImageNet transfer, and it has a
+  well-known Grad-CAM target layer.
+- Alternatives: ResNet-50 (25M params, slower, a classic); ConvNeXt-T / EfficientNet-B3 (kept for Phase 9).
+
+**D2: Split by lesion_id, stratified, 70/15/15, seed 42** · 2026-12-15 · Accepted
+- Why: Several images per lesion → an image-level split leaks near-duplicates into test.
+  Stratifying keeps rare classes (df, vasc) present in every split.
+- Alternatives: 5-fold grouped CV. More reliable, but 5× the compute, so it's a Phase 9 option.
+
+**D3: Imbalance handling: class-weighted cross-entropy** · 2026-12-15 · Accepted
+- Weights = inverse training-class frequency, normalised so they sum to n_classes.
+- Why: The simplest method, and the one the "X% → Y%" result measures.
+- Alternatives: WeightedRandomSampler, focal loss, oversampling (Phase 9 experiments).
+
+**D4: Model selection on validation balanced accuracy** · 2026-12-15 · Accepted
+- Why: Accuracy is dominated by `nv`. Balanced accuracy = mean per-class recall = the ISIC 2018 Task 3 metric.
+
+**D5: Compute: Kaggle Notebooks for all GPU work, local CPU for everything else** · 2026-12-15 · Accepted (confirmed by owner)
+- Why: No NVIDIA GPU on the dev machine. Kaggle already hosts the dataset, gives a free T4/P100
+  (about 30 GPU-h/week) and has torch and timm preinstalled.
+- How: GitHub repo → `git clone` inside the Kaggle notebook → "Save & Run All" background runs →
+  `kaggle kernels output` to pull the run folders back. See `KAGGLE.md`.
+- Consequence: Code is config-driven (only paths differ: `configs/local` vs `configs/kaggle`) and
+  supports `--fast-dev-run` and `--resume`.
+- Alternatives: Google Colab (the dataset must be re-downloaded every session, and disconnects
+  are more frequent).
+
+**D8: Commit split CSVs to git; store image_id, not paths** · 2026-12-15 · Accepted
+- Why: Guarantees that local and Kaggle use the identical split. Paths differ between
+  environments, so they are resolved at load time from the config's `image_root`.
+
+**D6: Plain PyTorch loop, YAML configs, CSV/JSON logging** · 2026-12-15 · Accepted
+- Why: Learning-first. Every step is visible. No Lightning, Hydra, W&B or MLflow for now.
+
+**D7: Image size 224, ImageNet normalisation, mild colour augmentation** · 2026-12-15 · Accepted
+- Why: Matches the pretraining resolution and statistics. Colour is diagnostic, so there's no
+  strong hue jitter.
+
+---
+
+**D9: Pin exact versions for local; use Kaggle's preinstalled stack there** · 2026-12-15 · Accepted
+- Why: Pins make the local setup repeatable. Forcing the same torch build on Kaggle would replace
+  its GPU build and waste session time.
+- Consequence: Versions can differ between PC and Kaggle. Record Kaggle's torch and timm versions
+  in the runs log, and check that a checkpoint trained there loads locally.
+
+**D10: Commit the EDA notebook with its outputs; never feed `dx_type` to a model** · 2026-12-15 · Accepted
+- Outputs: the plots and sample images are readable on GitHub. HAM10000 is CC BY-NC 4.0, so the
+  notebook credits it. The notebook is about 3 MB.
+- `dx_type`: how a diagnosis was confirmed depends on the diagnosis (all `mel` are biopsies), so
+  using it as an input would leak the label.
+
+<!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

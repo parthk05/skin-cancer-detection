@@ -1,0 +1,133 @@
+# CLAUDE.md
+
+Guidance for Claude Code (and humans) working in this repository.
+
+## What this project is
+
+A **learning-first** machine learning project: classify dermoscopic skin-lesion images from
+**HAM10000** (10,015 images, 7 classes) with a fine-tuned pretrained CNN (EfficientNet-B0 via
+`timm`). It also has Grad-CAM explanations and a Gradio upload-a-photo demo.
+
+The owner is **learning ML through this project**. Building it and understanding it matter equally.
+
+> ⚠️ Educational project only. This is not a medical device. Every user-facing surface
+> (demo, README) must say so.
+
+## Plan documents (read these first)
+
+| File | Purpose |
+|---|---|
+| `docs/PLAN.md` | High-level plan: goals, architecture, data flow, phases, milestones |
+| `docs/IMPLEMENTATION.md` | Low-level, step-by-step tasks per phase, with files, functions and "done when" checks |
+| `docs/PROGRESS.md` | Checklist tracker. **Update it when a step is finished.** |
+| `docs/DECISIONS.md` | Decision log (what was chosen and why). Add an entry for any non-trivial choice. |
+| `docs/LEARNING.md` | The ML concepts each phase teaches, plus a running notes/Q&A section |
+| `docs/KAGGLE.md` | Runbook for GPU training on Kaggle Notebooks: setup, paths, template, limits, syncing results |
+
+## How to work with the owner (learning mode)
+
+- **Work phase by phase**, in the order in `docs/IMPLEMENTATION.md`. Don't jump ahead and build
+  later phases early.
+- **Before writing code for a step**, explain in 2–5 sentences *what* we're about to do and *why*,
+  in plain language.
+- **After a step**, point out the one or two lines that matter most and what would break without
+  them.
+- Prefer **small, readable code** to clever abstractions. No frameworks on top of PyTorch
+  (no Lightning or Hydra) unless the owner asks for one. Plain PyTorch training loops teach more.
+- When there is a result (a metric, a plot), ask the owner what they *expected* before
+  interpreting it, when that's useful.
+- Add new concepts and answers to the owner's questions to `docs/LEARNING.md`.
+
+## Keeping docs in sync
+
+Every change to code, commands, layout or a decision updates the docs **in the same commit**:
+
+- step finished → tick it in `docs/PROGRESS.md`
+- new or changed command, path, convention → `CLAUDE.md` (and `docs/KAGGLE.md` if it affects Kaggle)
+- choice that differs from or adds to the plan → `docs/DECISIONS.md`, then fix `docs/IMPLEMENTATION.md`
+- new concept or question from the owner → `docs/LEARNING.md`
+
+## Current status
+
+Phases 0 (environment) and 1 (download + EDA, `notebooks/01_eda.ipynb`) are done. Next: Phase 2 (lesion-level split).
+
+## Non-negotiable ML rules for this repo
+
+1. **Split by `lesion_id`, never by `image_id`.** Some lesions have several photos. A
+   leakage test (`tests/test_split.py`) must pass.
+2. **The test set is touched once**, at the end, for final numbers. Choose models,
+   hyperparameters, early stopping and thresholds on **validation** only.
+3. **Accuracy is never the headline metric.** Report balanced accuracy (mean per-class recall),
+   per-class recall (especially `mel`), macro-F1 and a confusion matrix.
+4. **Class weights are computed from the training split only.**
+5. **Reproducibility:** every run has a fixed seed, a saved config and a run folder under `runs/`.
+6. **Baseline first:** the unweighted run (Exp A) must exist so that the weighted run (Exp B)
+   has something to compare against. This gives the "melanoma recall X% → Y%" result.
+
+## Environment
+
+- OS: Windows 11, PowerShell. Python 3.12.
+- **There is no local NVIDIA GPU. All GPU work runs on Kaggle Notebooks** (see `docs/KAGGLE.md`).
+  Run EDA, splitting, debugging (`--fast-dev-run`), evaluation, Grad-CAM and the demo
+  locally on CPU. Run full training on Kaggle, with the code pulled from GitHub and the dataset
+  attached as `kmader/skin-cancer-mnist-ham10000`.
+- The code must run unchanged on both: **only config paths differ**
+  (`configs/local/*.yaml` vs `configs/kaggle/*.yaml`, both extending `configs/base.yaml`).
+- Kaggle realities to keep in mind:
+  - `/kaggle/input` is read-only. Write outputs to `/kaggle/working/runs/`.
+  - The dataset has duplicate lowercase image folders, so deduplicate by `image_id`.
+  - Sessions last at most 12 h. Save `last.pt` every epoch so `--resume` can pick up.
+  - torch, timm and sklearn are preinstalled. Install only what's missing (e.g. `grad-cam`).
+- Split CSVs (`data/splits/*.csv`) **are committed to git** so both environments use the same split.
+- Windows + DataLoader: scripts that use `num_workers > 0` need an
+  `if __name__ == "__main__":` guard.
+
+## Repository layout (target)
+
+```
+configs/            base.yaml + local/{baseline,weighted}.yaml + kaggle/{baseline,weighted}.yaml
+data/               raw/ and processed/ gitignored; splits/*.csv COMMITTED
+notebooks/          01_eda, 02_results, 03_gradcam (local), kaggle_train (runs on Kaggle GPU)
+src/                importable code: config, data, split, model, train, evaluate, gradcam, utils
+scripts/            CLI entry points: download_data, make_splits, preprocess
+app/                Gradio demo (app.py)
+tests/              pytest: split leakage, dataset shapes, label mapping
+runs/               (gitignored) one folder per experiment: config, checkpoints, metrics, plots
+docs/               plan documents
+```
+
+Core logic belongs in `src/`. Notebooks import from `src/` and never define the training logic.
+
+## Commands (fill in as each phase is built)
+
+```powershell
+# setup
+python -m venv .venv; .\.venv\Scripts\Activate.ps1
+pip install -r requirements.txt --extra-index-url https://download.pytorch.org/whl/cpu
+
+# data
+python -m scripts.download_data          # token in ~/.kaggle/ (access_token or kaggle.json)
+jupyter notebook notebooks/01_eda.ipynb  # data exploration
+python -m scripts.make_splits            # writes data/splits/{train,val,test}.csv
+python -m scripts.preprocess             # optional: cache resized images
+
+# train / evaluate
+python -m src.train --config configs/local/weighted.yaml --fast-dev-run   # local CPU smoke test
+# full training runs on Kaggle (notebooks/kaggle_train.ipynb):
+#   python -m src.train --config configs/kaggle/weighted.yaml
+kaggle kernels output <user>/skin-cancer-train -p runs/                   # pull results back
+python -m src.evaluate --run runs/<run_name> --split val
+
+# demo & tests
+python app/app.py
+pytest -q
+```
+
+## Conventions
+
+- Class order (label index) is fixed and alphabetical:
+  `["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]`. It is defined once in `src/config.py`.
+- Seeds: `42` by default, set via `src/utils.py::seed_everything`.
+- Don't commit images, checkpoints or `runs/` to git. Split CSVs are the exception: they are committed.
+- Commit after each completed step, with a message that names the phase and step
+  (e.g. `phase2: lesion-level split + leakage test`).

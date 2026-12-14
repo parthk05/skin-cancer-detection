@@ -1,0 +1,68 @@
+# Progress Tracker
+
+Tick a box when its step in `IMPLEMENTATION.md` is finished. Record results in the table at the
+bottom.
+
+## Phase 0: Environment
+- [x] 0.1 venv  - [x] 0.2 torch (CPU)  - [x] 0.3 requirements.txt  - [x] 0.4 folders
+- [x] 0.5 .gitignore  - [x] 0.6 utils.py  - [x] 0.7 config.py
+
+Done 2026-12-15: torch 2.15.0+cpu, `get_device()` → cpu, 3 tests pass.
+
+## Phase 1: Download & EDA
+- [ ] 1.1 Kaggle token  - [x] 1.2 download script  - [x] 1.3 image index
+- [x] 1.4 tables  - [x] 1.5 plots  - [x] 1.6 image grid  - [x] 1.7 findings
+
+Done 2026-12-15: 10,015 images / 7,470 lesions, 6 tests pass. 1.1 open: the token file is named
+`access_token.txt`; rename it to `access_token` (needed for Phase 5).
+
+## Phase 2: Split
+- [ ] 2.1 lesion table  - [ ] 2.2 grouped stratified split  - [ ] 2.3 split CSVs
+- [ ] 2.4 summary  - [ ] 2.5 leakage test passes  - [ ] 2.6 (opt) leak-size experiment
+
+## Phase 3: Dataset & transforms
+- [ ] 3.1 (opt) preprocess cache  - [ ] 3.2 Dataset  - [ ] 3.3 transforms  - [ ] 3.4 loaders
+- [ ] 3.5 subset mode  - [ ] 3.6 augmentation preview  - [ ] 3.7 tests
+
+## Phase 4: Model & training loop
+- [ ] 4.1 model  - [ ] 4.2 class weights  - [ ] 4.3 loss  - [ ] 4.4 optim/sched
+- [ ] 4.5 train epoch  - [ ] 4.6 eval epoch  - [ ] 4.7 main loop + checkpoints
+- [ ] 4.8 CLI + fast-dev-run  - [ ] 4.9 configs (base/local/kaggle)  - [ ] 4.10 resume
+
+## Phase 5: Experiments (on Kaggle GPU)
+- [ ] 5.1 configs A/B  - [ ] 5.2 GitHub + Kaggle notebook  - [ ] 5.3 kaggle_train.ipynb
+- [ ] 5.4 Kaggle smoke test  - [ ] 5.5 Exp A  - [ ] 5.6 Exp B
+- [ ] 5.7 learning curves  - [ ] 5.8 recorded
+
+## Kaggle runs log
+| Run | Notebook version | Git commit | GPU | Epochs | Wall time | Notes |
+|---|---|---|---|---|---|---|
+| | | | | | | |
+
+## Phase 6: Evaluation
+- [ ] 6.1 preds  - [ ] 6.2 metrics  - [ ] 6.3 plots  - [ ] 6.4 dummy baseline
+- [ ] 6.5 (opt) mel threshold  - [ ] 6.6 test run (once!)  - [ ] 6.7 error analysis
+
+## Phase 7: Grad-CAM
+- [ ] 7.1 explain()  - [ ] 7.2 overlay  - [ ] 7.3 grid  - [ ] 7.4 shortcut check
+
+## Phase 8: Demo
+- [ ] 8.1 app  - [ ] 8.2 UI  - [ ] 8.3 examples  - [ ] 8.4 disclaimer  - [ ] 8.5 (opt) HF Spaces
+
+## Phase 9: Go further (optional)
+- [ ] 9.1 metadata fusion  - [ ] 9.2 TTA  - [ ] 9.3 ISIC comparison  - [ ] 9.4 other
+
+## Phase 10: Write-up
+- [ ] 10.1 README  - [ ] 10.2 limitations  - [ ] 10.3 resume line  - [ ] 10.4 clean-up
+
+---
+
+## Results log
+
+| Run | Split | Acc | Bal-Acc | Macro-F1 | Mel recall | Notes |
+|---|---|---|---|---|---|---|
+| Dummy (always nv) | test | | | | 0.00 | |
+| A baseline | val | | | | | |
+| B weighted | val | | | | | |
+| A baseline | test | | | | | |
+| B weighted | test | | | | | |
