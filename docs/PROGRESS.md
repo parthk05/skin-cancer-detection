@@ -10,10 +10,11 @@ bottom.
 Done 2026-12-15: torch 2.15.0+cpu, `get_device()` → cpu, 3 tests pass.
 
 ## Phase 1: Download & EDA
-- [x] 1.1 Kaggle token  - [x] 1.2 download script  - [x] 1.3 image index
+- [ ] 1.1 Kaggle token  - [x] 1.2 download script  - [x] 1.3 image index
 - [x] 1.4 tables  - [x] 1.5 plots  - [x] 1.6 image grid  - [x] 1.7 findings
 
-Done 2026-12-15: 10,015 images / 7,470 lesions, 6 tests pass.
+Done 2026-12-15: 10,015 images / 7,470 lesions, 6 tests pass. 1.1 open: the token file is named
+`access_token.txt`; rename it to `access_token` (needed for Phase 5).
 
 ## Phase 2: Split
 - [ ] 2.1 lesion table  - [ ] 2.2 grouped stratified split  - [ ] 2.3 split CSVs
