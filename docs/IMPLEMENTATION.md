@@ -161,7 +161,7 @@ saliency maps.
 
 | Step | Task | Files |
 |---|---|---|
-| 7.1 | `src/gradcam.py`: `explain(model, pil_img, target_class=None) -> (overlay_np, probs)` using `pytorch_grad_cam.GradCAM`. Target layer for timm EfficientNet-B0: `model.conv_head` (check by printing the model; `model.blocks[-1]` also works). | `src/gradcam.py` |
+| 7.1 | `src/gradcam.py`: `explain(model, pil_img, target_class=None) -> (overlay_np, probs, heatmap)` using `pytorch_grad_cam.GradCAM`. Target layer for timm EfficientNet-B0: `model.bn2` (the map after conv_head + BN + SiLU, D20). | `src/gradcam.py` |
 | 7.2 | Use the **val/test transform** for the model input, and overlay the CAM on the resized original (`show_cam_on_image`) | same |
 | 7.3 | Notebook grid: per class, 2 correct and 2 wrong predictions → original, heatmap, predicted/true labels | `notebooks/03_gradcam.ipynb` |
 | 7.4 | Look for shortcut learning: does the model focus on rulers, ink marks, hair or dark vignette corners instead of the lesion? Write your observations down. | same |

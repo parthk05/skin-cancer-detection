@@ -54,7 +54,8 @@ Phase 3 (Dataset + transforms, `src/data.py`) is done.
 Phase 4 (model + training loop, `src/model.py`, `src/train.py`, `configs/`) is done.
 Phase 5 (Experiments A and B on Kaggle, curves in `notebooks/02_results.ipynb`) is done.
 Phase 6 (evaluation) is done: A and B are scored on test, once (`runs/*/metrics_test.json`). Do not re-run the test split.
-Next: Phase 7 (Grad-CAM).
+Phase 7 (Grad-CAM, `src/gradcam.py`, `notebooks/03_gradcam.ipynb`) is done.
+Next: Phase 8 (Gradio demo).
 
 ## Non-negotiable ML rules for this repo
 

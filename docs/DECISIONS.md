@@ -130,4 +130,12 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
   chosen after seeing test, so treat test numbers for A as slightly optimistic. Selection is between two models only.
 - Follow-ups (Phase 9, one change each): more seeds to measure noise, TTA, a bigger backbone.
 
+**D20: Grad-CAM design** · 2026-12-15 · Accepted
+- Model: run A (`exp_a_baseline`), see D19. Images: val only, random with a fixed seed (not hand-picked, no test images).
+- Target layer: `model.bn2` (the 1280x7x7 map after conv_head + BN + SiLU, which the classifier pools), not `conv_head` as the plan said,
+  because the activation is part of what the classifier sees.
+- `explain()` returns (overlay, probs, heatmap), a third value over the plan, so notebooks can compute statistics on the heatmap.
+- Shortcut check: edge-heat share (heat outside the central 60% box; 0.64 = uniform). Result: 0.12-0.34, so no sign of border reliance on
+  300 val images. This does not rule out shortcuts near the lesion. Findings are in `notebooks/03_gradcam.ipynb`.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

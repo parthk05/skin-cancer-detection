@@ -87,3 +87,13 @@ able to explain it in an interview.
   points are noise, so don't pick a winner from one split.
 - **Self-check:** B moved mel errors from nv to bkl, so mel recall did not change. Why does weighting by class
   frequency not help separate mel from its look-alikes?
+
+### Phase 7: Grad-CAM
+- **How it works:** take the last conv feature maps, weight each map by the average gradient of the class score with respect to it,
+  sum them and keep the positive part. The 7x7 result is upsampled over the image.
+- **What it can and cannot tell you:** it shows where evidence came from, not why. It is coarse, and a centred heatmap
+  is partly expected because HAM10000 lesions are centred.
+- **Shortcut learning:** a model can be right for the wrong reasons (rulers, ink, vignette). We measured edge-heat share
+  (0.12-0.34 vs 0.64 for uniform) and saw none on this sample, which is weak evidence of absence.
+- **Errors vs attention:** the wrong predictions still looked at the lesion, so the errors are ambiguity (mel vs nv/bkl), not distraction.
+- **Self-check:** why do we pick the examples at random with a fixed seed instead of choosing nice-looking ones?

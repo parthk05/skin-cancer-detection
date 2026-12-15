@@ -58,7 +58,9 @@ Done 2026-12-15 (`src/evaluate.py`, `tests/test_evaluate.py`, cells in `notebook
 once for A and B (6.6). Do not score it again.
 
 ## Phase 7: Grad-CAM
-- [ ] 7.1 explain()  - [ ] 7.2 overlay  - [ ] 7.3 grid  - [ ] 7.4 shortcut check
+- [x] 7.1 explain()  - [x] 7.2 overlay  - [x] 7.3 grid  - [x] 7.4 shortcut check
+
+Done 2026-12-15 (`src/gradcam.py`, `tests/test_gradcam.py`, `notebooks/03_gradcam.ipynb`, figures in `docs/figures/`). Run A, val images.
 
 ## Phase 8: Demo
 - [ ] 8.1 app  - [ ] 8.2 UI  - [ ] 8.3 examples  - [ ] 8.4 disclaimer  - [ ] 8.5 (opt) HF Spaces
