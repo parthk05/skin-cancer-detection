@@ -52,7 +52,8 @@ Every change to code, commands, layout or a decision updates the docs **in the s
 Phases 0 (environment) and 1 (download + EDA, `notebooks/01_eda.ipynb`) are done. Phase 2 (lesion-level split) is done: `data/splits/*.csv` are frozen, don't regenerate them.
 Phase 3 (Dataset + transforms, `src/data.py`) is done.
 Phase 4 (model + training loop, `src/model.py`, `src/train.py`, `configs/`) is done.
-Next: Phase 5 (Experiments A and B on Kaggle).
+Phase 5 (Experiments A and B on Kaggle, curves in `notebooks/02_results.ipynb`) is done.
+Next: Phase 6 (evaluation: `src/evaluate.py`, per-class metrics, confusion matrices, test set once).
 
 ## Non-negotiable ML rules for this repo
 

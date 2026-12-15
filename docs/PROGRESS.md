@@ -39,13 +39,16 @@ Done 2026-12-15: 25 tests pass; `--fast-dev-run` works on CPU for A and B.
 
 ## Phase 5: Experiments (on Kaggle GPU)
 - [x] 5.1 configs A/B  - [x] 5.2 GitHub + Kaggle notebook  - [x] 5.3 kaggle_train.ipynb
-- [x] 5.4 Kaggle smoke test  - [ ] 5.5 Exp A  - [ ] 5.6 Exp B
-- [ ] 5.7 learning curves  - [ ] 5.8 recorded
+- [x] 5.4 Kaggle smoke test  - [x] 5.5 Exp A  - [x] 5.6 Exp B
+- [x] 5.7 learning curves  - [x] 5.8 recorded
+
+Done 2026-12-15: A and B trained on Kaggle (see log below); curves in `notebooks/02_results.ipynb`; D16 logged.
 
 ## Kaggle runs log
 | Run | Notebook version | Git commit | GPU | Epochs | Wall time | Notes |
 |---|---|---|---|---|---|---|
 | smoke (A+B, 2 batches) | skin-cancer-smoke v1 | a1dc4cb | 2x T4 (one used) | 1 | ~2 min GPU | torch 2.11.0, timm 1.0.30; checkpoint loads locally. Long queue before start. |
+| A baseline + B weighted | skin-cancer-train v2 | 9151532 (phase5-kaggle) | T4 | 13 each (early stop, best at 8) | ~9 min per run (41 s/epoch) | Results in runs/exp_a_baseline, runs/exp_b_weighted. |
 
 ## Phase 6: Evaluation
 - [ ] 6.1 preds  - [ ] 6.2 metrics  - [ ] 6.3 plots  - [ ] 6.4 dummy baseline
@@ -70,7 +73,7 @@ Done 2026-12-15: 25 tests pass; `--fast-dev-run` works on CPU for A and B.
 | Run | Split | Acc | Bal-Acc | Macro-F1 | Mel recall | Notes |
 |---|---|---|---|---|---|---|
 | Dummy (always nv) | test | | | | 0.00 | |
-| A baseline | val | | | | | |
-| B weighted | val | | | | | |
+| A baseline | val | 0.814 | 0.652 | | 0.72 | best epoch 8 (val bal-acc) |
+| B weighted | val | 0.771 | 0.709 | | 0.72 | best epoch 8 (val bal-acc) |
 | A baseline | test | | | | | |
 | B weighted | test | | | | | |

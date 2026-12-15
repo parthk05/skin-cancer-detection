@@ -88,4 +88,15 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - A and B run one after the other in one session, so they share a commit and GPU type.
 - Accelerator: T4, because current PyTorch builds no longer support the P100.
 
+**D16: Result of Exp A vs B (validation, seed 42)** · 2026-12-15 · Accepted
+- Both runs: 13 epochs (early stop, patience 5), best.pt at epoch 8, Kaggle T4, commit 9151532,
+  notebook skin-cancer-train v2.
+- A baseline: val bal-acc 0.652, acc 0.814, mel recall 0.72. B weighted: bal-acc 0.709, acc 0.771,
+  mel recall 0.72.
+- Reading: weighting gives about +6 points of balanced accuracy at a cost of about 4 points of accuracy.
+  Mel recall is tied at the best epoch and swings widely between epochs (167 val mel images, one seed),
+  so no "X% -> Y%" claim yet. Decide on test numbers and per-class recall in Phase 6, not on this.
+- Both overfit (train loss falls, val loss rises), so best.pt is chosen by val balanced accuracy.
+- Possible later experiments (one change each, Phase 9): stronger regularisation, a lower LR, a weighted sampler.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->
