@@ -97,3 +97,10 @@ able to explain it in an interview.
   (0.12-0.34 vs 0.64 for uniform) and saw none on this sample, which is weak evidence of absence.
 - **Errors vs attention:** the wrong predictions still looked at the lesion, so the errors are ambiguity (mel vs nv/bkl), not distraction.
 - **Self-check:** why do we pick the examples at random with a fixed seed instead of choosing nice-looking ones?
+
+### Phase 8: demo
+- **Train/serve parity:** the demo must preprocess exactly like evaluation. Reusing `explain()` and the val transform means there is
+  one code path, so the demo cannot drift from the reported metrics.
+- **Load once:** the model is loaded at startup and closed over by the handler, not reloaded per request.
+- **Honest examples:** random examples include wrong answers, which is what a user should see.
+- **Self-check:** why does an unsure prediction (e.g. mel at 0.32) matter more for a screening-style tool than the top label alone?

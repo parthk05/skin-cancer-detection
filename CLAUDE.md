@@ -55,7 +55,8 @@ Phase 4 (model + training loop, `src/model.py`, `src/train.py`, `configs/`) is d
 Phase 5 (Experiments A and B on Kaggle, curves in `notebooks/02_results.ipynb`) is done.
 Phase 6 (evaluation) is done: A and B are scored on test, once (`runs/*/metrics_test.json`). Do not re-run the test split.
 Phase 7 (Grad-CAM, `src/gradcam.py`, `notebooks/03_gradcam.ipynb`) is done.
-Next: Phase 8 (Gradio demo).
+Phase 8 (Gradio demo, `app/app.py`) is done except the optional Hugging Face deploy (8.5).
+Next: Phase 9 (optional extras) or Phase 10 (README write-up).
 
 ## Non-negotiable ML rules for this repo
 
@@ -126,7 +127,8 @@ kaggle kernels output <user>/skin-cancer-train -p kaggle_output           # pull
 python -m src.evaluate --run runs/<run_name> --split val   # reads data/raw (configs/local/eval.yaml); test is scored once
 
 # demo & tests
-python app/app.py
+python -m scripts.make_examples                 # 1 test image per class -> app/examples/
+python app/app.py                               # needs runs/exp_a_baseline/best.pt (not in git)
 pytest -q
 ```
 

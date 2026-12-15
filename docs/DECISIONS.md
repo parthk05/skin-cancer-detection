@@ -138,4 +138,14 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - Shortcut check: edge-heat share (heat outside the central 60% box; 0.64 = uniform). Result: 0.12-0.34, so no sign of border reliance on
   300 val images. This does not rule out shortcuts near the lesion. Findings are in `notebooks/03_gradcam.ipynb`.
 
+**D21: Demo design** · 2026-12-15 · Accepted
+- Model: run A (D19), loaded once on CPU from `runs/exp_a_baseline/best.pt` (override with `--run`). Weights are not in git (`*.pt` is ignored),
+  so a fresh clone must copy or train one before `python app/app.py` works.
+- No preprocessing of its own: the app calls `src.gradcam.explain`, which uses the same Resize(256) + CenterCrop(224) + ImageNet
+  normalisation as evaluation, so the demo matches the reported numbers.
+- Output is the raw argmax distribution (top 3). The val-tuned mel threshold (D19) is not applied in the demo.
+- Examples: one random test image per class (seed 42), copied by `scripts/make_examples.py`. They are shown as they came; 5 of 7 are
+  classified correctly (bcc -> nv and bkl -> mel are wrong), and the errors were kept on purpose.
+- Disclaimer sits at the top of the page, as the project rules require.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

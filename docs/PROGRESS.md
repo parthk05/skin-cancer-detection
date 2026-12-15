@@ -63,7 +63,10 @@ once for A and B (6.6). Do not score it again.
 Done 2026-12-15 (`src/gradcam.py`, `tests/test_gradcam.py`, `notebooks/03_gradcam.ipynb`, figures in `docs/figures/`). Run A, val images.
 
 ## Phase 8: Demo
-- [ ] 8.1 app  - [ ] 8.2 UI  - [ ] 8.3 examples  - [ ] 8.4 disclaimer  - [ ] 8.5 (opt) HF Spaces
+- [x] 8.1 app  - [x] 8.2 UI  - [x] 8.3 examples  - [x] 8.4 disclaimer  - [ ] 8.5 (opt) HF Spaces
+
+Done 2026-12-15 (`app/app.py`, `scripts/make_examples.py`, `tests/test_app.py`, 35 tests pass). Checked against the running server: all 7
+examples return top-3 labels plus a heatmap; `explain()` takes 0.47 s per image on CPU.
 
 ## Phase 9: Go further (optional)
 - [ ] 9.1 metadata fusion  - [ ] 9.2 TTA  - [ ] 9.3 ISIC comparison  - [ ] 9.4 other
