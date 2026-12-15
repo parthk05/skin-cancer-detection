@@ -29,15 +29,15 @@ without changes. Only the config paths differ.
 
 | What | Path |
 |---|---|
-| Metadata | `/kaggle/input/skin-cancer-mnist-ham10000/HAM10000_metadata.csv` |
-| Images | `/kaggle/input/skin-cancer-mnist-ham10000/HAM10000_images_part_1/`, `..._part_2/` |
+| Metadata | `/kaggle/input/datasets/kmader/skin-cancer-mnist-ham10000/HAM10000_metadata.csv` |
+| Images | `/kaggle/input/datasets/kmader/skin-cancer-mnist-ham10000/HAM10000_images_part_1/`, `..._part_2/` |
 | Code | `/kaggle/working/skin-cancer-detection/` |
 | Outputs | `/kaggle/working/runs/<run_name>/` (saved with the notebook version) |
 
 ⚠️ This Kaggle dataset **also contains lowercase duplicate folders** (`ham10000_images_part_1/2`).
 `build_image_index` must index by `image_id` and **ignore duplicates**, then assert exactly
 10,015 unique images. (On Windows, folder names ignore case, so the local download shows only
-one copy, about 2.8 GB. Check the Kaggle mount in step 5.4.)
+one copy, about 2.8 GB. Confirmed on Kaggle: 20,030 jpg files, 10,015 unique.)
 
 `/kaggle/input` is read-only. `/kaggle/working` holds about 20 GB and is the only place whose
 contents are kept.

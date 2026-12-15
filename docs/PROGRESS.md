@@ -39,13 +39,13 @@ Done 2026-12-15: 25 tests pass; `--fast-dev-run` works on CPU for A and B.
 
 ## Phase 5: Experiments (on Kaggle GPU)
 - [x] 5.1 configs A/B  - [x] 5.2 GitHub + Kaggle notebook  - [x] 5.3 kaggle_train.ipynb
-- [ ] 5.4 Kaggle smoke test  - [ ] 5.5 Exp A  - [ ] 5.6 Exp B
+- [x] 5.4 Kaggle smoke test  - [ ] 5.5 Exp A  - [ ] 5.6 Exp B
 - [ ] 5.7 learning curves  - [ ] 5.8 recorded
 
 ## Kaggle runs log
 | Run | Notebook version | Git commit | GPU | Epochs | Wall time | Notes |
 |---|---|---|---|---|---|---|
-| | | | | | | |
+| smoke (A+B, 2 batches) | skin-cancer-smoke v1 | a1dc4cb | 2x T4 (one used) | 1 | ~2 min GPU | torch 2.11.0, timm 1.0.30; checkpoint loads locally. Long queue before start. |
 
 ## Phase 6: Evaluation
 - [ ] 6.1 preds  - [ ] 6.2 metrics  - [ ] 6.3 plots  - [ ] 6.4 dummy baseline
