@@ -99,4 +99,35 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - Both overfit (train loss falls, val loss rises), so best.pt is chosen by val balanced accuracy.
 - Possible later experiments (one change each, Phase 9): stronger regularisation, a lower LR, a weighted sampler.
 
+**D17: Evaluate on the original images, not the 256px cache** · 2026-12-15 · Accepted
+- Evidence: scoring run A's best.pt on val gave bal-acc 0.620 on `data/processed` but 0.652 on `data/raw`,
+  which exactly matches the Kaggle training log (the Kaggle runs read the originals). B: 0.688 vs 0.709.
+- Why it matters: the small classes (df n=24, vasc n=22) flip with a few predictions, so tiny pixel
+  differences from the JPEG re-compression (D12) move balanced accuracy by about 3 points.
+- Choice: `configs/local/eval.yaml` (image_root `data/raw`) is the default for `src.evaluate`. The cache stays fine
+  for local debugging only. Train and evaluate on the same pixels.
+- Takeaway: with val this small, differences of a point or two between runs are within noise.
+
+**D18: What weighting changed (val, per class)** · 2026-12-15 · Accepted
+- B raised recall on the rare classes (akiec 0.49 -> 0.70, bcc 0.68 -> 0.80, df 0.38 -> 0.62) and lowered it on
+  nv (0.90 -> 0.81). Macro AUC fell slightly (0.955 -> 0.934), and macro-F1 is about equal (0.68 vs 0.67).
+- Mel recall is tied at 0.72, but the errors moved: fewer mel -> nv (23% -> 14%), more mel -> bkl (6% -> 11%).
+  The cost is precision: 112 nv images are called mel by B (mel precision 0.53 -> 0.45).
+- So weighting here trades precision for recall on rare classes without separating mel from its look-alikes.
+  The mel-vs-nv/bkl boundary is the hard part. Candidate next steps are in Phase 9 (threshold 6.5, TTA, bigger model).
+
+**D19: Mel operating point, and the final A vs B test result** · 2026-12-15 · Accepted
+- Mel threshold: chosen on val as the highest p(mel) cutoff with val mel recall >= 0.80 (A 0.212, B 0.265), then frozen.
+  Test mel recall was 0.790 for both runs, so it transfers. Cost: mel precision 0.49 -> 0.42 (A), 0.40 -> 0.37 (B).
+- Test (scored once): A baseline bal-acc 0.709, macro-F1 0.707, mel recall 0.713. B weighted bal-acc 0.685, macro-F1 0.634,
+  mel recall 0.689. **B did not beat A on test**, which reverses the val ranking (D16/D18: B +6 points).
+- Interpretation: with 20 to 170 test images per rare class and one seed per run, the A vs B gap is mostly noise
+  (167 mel images: a 95% interval of about +/-7 points on recall). The honest conclusion is "class weighting gave no
+  reliable gain here". B trades nv recall (0.87 -> 0.77) for akiec/bcc recall and lower precision.
+- Resume line: do NOT claim weighting raised melanoma recall. What is supported is "a validation-tuned decision threshold raised
+  test melanoma recall from 71% to 79%, at lower precision (49% -> 42%)".
+- Main model for the demo (Phase 8): A baseline, because it is the best on test balanced accuracy and macro-F1. Note this is
+  chosen after seeing test, so treat test numbers for A as slightly optimistic. Selection is between two models only.
+- Follow-ups (Phase 9, one change each): more seeds to measure noise, TTA, a bigger backbone.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

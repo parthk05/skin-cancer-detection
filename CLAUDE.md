@@ -53,7 +53,8 @@ Phases 0 (environment) and 1 (download + EDA, `notebooks/01_eda.ipynb`) are done
 Phase 3 (Dataset + transforms, `src/data.py`) is done.
 Phase 4 (model + training loop, `src/model.py`, `src/train.py`, `configs/`) is done.
 Phase 5 (Experiments A and B on Kaggle, curves in `notebooks/02_results.ipynb`) is done.
-Next: Phase 6 (evaluation: `src/evaluate.py`, per-class metrics, confusion matrices, test set once).
+Phase 6 (evaluation) is done: A and B are scored on test, once (`runs/*/metrics_test.json`). Do not re-run the test split.
+Next: Phase 7 (Grad-CAM).
 
 ## Non-negotiable ML rules for this repo
 
@@ -121,7 +122,7 @@ python -m src.train --config configs/local/weighted.yaml --fast-dev-run   # loca
 python -m scripts.kaggle_run --smoke                                      # setup check
 python -m scripts.kaggle_run                                              # experiments A and B
 kaggle kernels output <user>/skin-cancer-train -p kaggle_output           # pull results back
-python -m src.evaluate --run runs/<run_name> --split val
+python -m src.evaluate --run runs/<run_name> --split val   # reads data/raw (configs/local/eval.yaml); test is scored once
 
 # demo & tests
 python app/app.py

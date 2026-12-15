@@ -51,8 +51,11 @@ Done 2026-12-15: A and B trained on Kaggle (see log below); curves in `notebooks
 | A baseline + B weighted | skin-cancer-train v2 | 9151532 (phase5-kaggle) | T4 | 13 each (early stop, best at 8) | ~9 min per run (41 s/epoch) | Results in runs/exp_a_baseline, runs/exp_b_weighted. |
 
 ## Phase 6: Evaluation
-- [ ] 6.1 preds  - [ ] 6.2 metrics  - [ ] 6.3 plots  - [ ] 6.4 dummy baseline
-- [ ] 6.5 (opt) mel threshold  - [ ] 6.6 test run (once!)  - [ ] 6.7 error analysis
+- [x] 6.1 preds  - [x] 6.2 metrics  - [x] 6.3 plots  - [x] 6.4 dummy baseline
+- [x] 6.5 (opt) mel threshold  - [x] 6.6 test run (once!)  - [x] 6.7 error analysis
+
+Done 2026-12-15 (`src/evaluate.py`, `tests/test_evaluate.py`, cells in `notebooks/02_results.ipynb`). The test set was scored
+once for A and B (6.6). Do not score it again.
 
 ## Phase 7: Grad-CAM
 - [ ] 7.1 explain()  - [ ] 7.2 overlay  - [ ] 7.3 grid  - [ ] 7.4 shortcut check
@@ -72,8 +75,11 @@ Done 2026-12-15: A and B trained on Kaggle (see log below); curves in `notebooks
 
 | Run | Split | Acc | Bal-Acc | Macro-F1 | Mel recall | Notes |
 |---|---|---|---|---|---|---|
-| Dummy (always nv) | test | | | | 0.00 | |
-| A baseline | val | 0.814 | 0.652 | | 0.72 | best epoch 8 (val bal-acc) |
-| B weighted | val | 0.771 | 0.709 | | 0.72 | best epoch 8 (val bal-acc) |
-| A baseline | test | | | | | |
-| B weighted | test | | | | | |
+| Dummy (always nv) | val | 0.664 | 0.143 | 0.114 | 0.00 | test row to follow in 6.6 |
+| Dummy (always nv) | test | 0.668 | 0.143 | 0.114 | 0.00 | |
+| A baseline | val | 0.814 | 0.652 | 0.679 | 0.72 | best epoch 8 (val bal-acc) |
+| B weighted | val | 0.771 | 0.709 | 0.669 | 0.72 | best epoch 8 (val bal-acc) |
+| A baseline | test | 0.802 | 0.709 | 0.707 | 0.713 | scored once, 2026-12-15. mel precision 0.49 |
+| A + mel threshold 0.212 | test | 0.777 | 0.686 | 0.686 | 0.790 | threshold chosen on val; mel precision 0.42 |
+| B weighted | test | 0.740 | 0.685 | 0.634 | 0.689 | scored once. mel precision 0.40 |
+| B + mel threshold 0.265 | test | 0.722 | 0.684 | 0.629 | 0.790 | threshold chosen on val; mel precision 0.37 |

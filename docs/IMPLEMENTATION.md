@@ -141,7 +141,7 @@ sensitivity/specificity trade-offs.
 
 | Step | Task | Files |
 |---|---|---|
-| 6.1 | `src/evaluate.py --run <dir> --split {val,test}`: loads `best.pt`, runs inference and saves `preds.csv` (image_id, y_true, y_pred, 7 probs) | `src/evaluate.py` |
+| 6.1 | `src/evaluate.py --run <dir> --split {val,test}`: loads `best.pt`, runs inference and saves `preds_<split>.csv` (image_id, y_true, y_pred, 7 probs). Reads the original images via `configs/local/eval.yaml` (D17). | `src/evaluate.py` |
 | 6.2 | Metrics → `metrics_<split>.json`: accuracy, balanced accuracy, macro-F1, per-class precision/recall/F1/support (`classification_report`), one-vs-rest ROC-AUC per class + macro | same |
 | 6.3 | Plots: confusion matrix (counts **and** row-normalised), per-class recall bar chart comparing A vs B | same + `02_results.ipynb` |
 | 6.4 | "Always-nv" dummy baseline (`sklearn.dummy.DummyClassifier`) metrics, kept for contrast in the README | `02_results.ipynb` |
