@@ -206,5 +206,5 @@ and a heatmap in about 1–2 s on CPU.
 |---|---|
 | 10.1 | README: problem, dataset, leakage-safe split, approach, the results table (dummy / A / B / extras), confusion matrix, Grad-CAM figure, demo GIF or link, how to run it, limitations, disclaimer |
 | 10.2 | Limitations section: one dataset, mostly lighter skin tones, dermoscopic images (not phone photos), internal test split |
-| 10.3 | Fill in the resume line with the real numbers: *"Fine-tuned an EfficientNet on 10,015 skin lesion images (HAM10000), using class weighting to raise melanoma recall from X% to Y%, with Grad-CAM explanations and a live demo."* |
+| 10.3 | Fill in the resume line with the real numbers, claiming only what the test data supports (see PROGRESS.md and D22: class weighting did not help; the val-tuned threshold raised melanoma recall 71% -> 79%) |
 | 10.4 | Final clean-up: `pytest` passes, the configs are committed, the commands in CLAUDE.md are verified |

@@ -148,4 +148,13 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
   classified correctly (bcc -> nv and bkl -> mel are wrong), and the errors were kept on purpose.
 - Disclaimer sits at the top of the page, as the project rules require.
 
+**D22: Final outcome against the plan's targets** · 2026-12-15 · Accepted
+- Balanced accuracy on test 0.709 (target >= 0.75): **not met**. Melanoma recall 0.713 (target >= 0.70): met, but not "clearly higher than the
+  baseline", because the baseline is the better model (D19).
+- Deliverable "melanoma recall X% -> Y% from class weighting": **not supported** by the test data. The supported claim is the val-tuned
+  threshold: 71% -> 79% melanoma recall at 49% -> 42% precision.
+- Phase 9 (metadata fusion, TTA, ISIC comparison, more seeds) was **not done**; it is optional. The most informative next step would be several
+  seeds per model, to measure the noise behind the A-vs-B gap.
+- The README reports all of this as it is, including the missed target.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

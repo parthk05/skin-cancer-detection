@@ -56,7 +56,8 @@ Phase 5 (Experiments A and B on Kaggle, curves in `notebooks/02_results.ipynb`) 
 Phase 6 (evaluation) is done: A and B are scored on test, once (`runs/*/metrics_test.json`). Do not re-run the test split.
 Phase 7 (Grad-CAM, `src/gradcam.py`, `notebooks/03_gradcam.ipynb`) is done.
 Phase 8 (Gradio demo, `app/app.py`) is done except the optional Hugging Face deploy (8.5).
-Next: Phase 9 (optional extras) or Phase 10 (README write-up).
+Phase 10 (README, limitations, resume line, clean-up) is done. The core project is complete.
+Optional: Phase 9 extras (e.g. several seeds per model, TTA, metadata fusion) and the Hugging Face deploy (8.5).
 
 ## Non-negotiable ML rules for this repo
 

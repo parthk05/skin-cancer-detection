@@ -72,7 +72,15 @@ examples return top-3 labels plus a heatmap; `explain()` takes 0.47 s per image 
 - [ ] 9.1 metadata fusion  - [ ] 9.2 TTA  - [ ] 9.3 ISIC comparison  - [ ] 9.4 other
 
 ## Phase 10: Write-up
-- [ ] 10.1 README  - [ ] 10.2 limitations  - [ ] 10.3 resume line  - [ ] 10.4 clean-up
+- [x] 10.1 README  - [x] 10.2 limitations  - [x] 10.3 resume line  - [x] 10.4 clean-up
+
+Done 2026-12-15. 10.4: `pytest` 35 passed; `download_data` (skips), `make_splits` (refuses without --force), local `--fast-dev-run`,
+`evaluate` and `app/app.py` verified. Phase 9 not done (optional). Demo GIF not recorded; the README says how to run the demo.
+
+Resume line (numbers from the test split, see D19/D22; do not claim class weighting helped):
+*"Fine-tuned an EfficientNet-B0 on 10,015 skin-lesion images (HAM10000) with a leakage-safe lesion-level split, reaching 0.71 balanced
+accuracy on held-out test data; a validation-tuned decision threshold raised melanoma recall from 71% to 79%. Added Grad-CAM explanations
+and a Gradio demo."*
 
 ---
 
