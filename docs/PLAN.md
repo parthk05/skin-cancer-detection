@@ -154,3 +154,8 @@ thing being tested.
 | 3 | 5, 6 |
 | 4 | 7, 8 |
 | 5+ | 9, 10 |
+
+
+---
+**Outcome (2026-12-15):** see `README.md` and `docs/DECISIONS.md` D19/D22. Balanced accuracy 0.709 (target 0.75, missed); class weighting
+did not beat the baseline on test; a val-tuned threshold raised melanoma recall 71% -> 79%.

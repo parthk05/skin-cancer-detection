@@ -1,0 +1,7 @@
+# Evaluation on this PC reads the ORIGINAL images, like the Kaggle training runs did.
+# (The 256px cache in data/processed shifted val balanced accuracy by ~3 points, see D17.)
+extends: ../base.yaml
+image_root: data/raw
+output_dir: runs
+num_workers: 0
+batch_size: 64

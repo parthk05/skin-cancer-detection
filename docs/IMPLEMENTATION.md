@@ -103,7 +103,7 @@ train vs eval mode, checkpoints.
 | 4.6 | `evaluate_epoch(model, loader, device)`: `model.eval()` + `torch.no_grad()`; collects `y_true`, `y_pred` and `probs`. Returns loss, accuracy, **balanced accuracy** and mel recall. | `src/train.py` (reused by `evaluate.py`) |
 | 4.7 | Main loop: for each epoch, train → validate → append a row to `history.csv` → if val balanced-acc improved, save `best.pt` → early-stop after `patience` epochs without improvement. Always save `last.pt` (for resuming). | `src/train.py` |
 | 4.8 | CLI: `--config`, `--fast-dev-run` (2 batches per split, 1 epoch), `--resume`. Copy the config into `runs/<name>/config.yaml`. | `src/train.py` |
-| 4.9 | `configs/base.yaml`: `model, img_size, batch_size=32, epochs=20, lr, weight_decay, patience=5, class_weights, label_smoothing=0.0, seed=42, run_name`. Each `env.yaml` sets only `image_root`, `output_dir`, `num_workers` and (Kaggle) `batch_size`, and extends `base.yaml`. `baseline.yaml` / `weighted.yaml` extend `env.yaml`. No metadata path is needed: the split CSVs carry the metadata. Local: `data/processed`, `runs/`, 0 workers. Kaggle: `/kaggle/input/skin-cancer-mnist-ham10000`, `/kaggle/working/runs`, 2–4 workers, batch 64. | `configs/base.yaml`, `configs/local/`, `configs/kaggle/` |
+| 4.9 | `configs/base.yaml`: `model, img_size, batch_size=32, epochs=20, lr, weight_decay, patience=5, class_weights, label_smoothing=0.0, seed=42, run_name`. Each `env.yaml` sets only `image_root`, `output_dir`, `num_workers` and (Kaggle) `batch_size`, and extends `base.yaml`. `baseline.yaml` / `weighted.yaml` extend `env.yaml`. No metadata path is needed: the split CSVs carry the metadata. Local: `data/processed`, `runs/`, 0 workers. Kaggle: `/kaggle/input/datasets/kmader/skin-cancer-mnist-ham10000`, `/kaggle/working/runs`, 2–4 workers, batch 64. | `configs/base.yaml`, `configs/local/`, `configs/kaggle/` |
 | 4.10 | `--resume` loads `last.pt` (model, optimizer, scheduler, scaler, epoch, best metric) so that a run cut off by Kaggle's 12 h limit can continue | `src/train.py` |
 
 **Done when:** `python -m src.train --config configs/weighted.yaml --fast-dev-run` finishes on
@@ -141,7 +141,7 @@ sensitivity/specificity trade-offs.
 
 | Step | Task | Files |
 |---|---|---|
-| 6.1 | `src/evaluate.py --run <dir> --split {val,test}`: loads `best.pt`, runs inference and saves `preds.csv` (image_id, y_true, y_pred, 7 probs) | `src/evaluate.py` |
+| 6.1 | `src/evaluate.py --run <dir> --split {val,test}`: loads `best.pt`, runs inference and saves `preds_<split>.csv` (image_id, y_true, y_pred, 7 probs). Reads the original images via `configs/local/eval.yaml` (D17). | `src/evaluate.py` |
 | 6.2 | Metrics → `metrics_<split>.json`: accuracy, balanced accuracy, macro-F1, per-class precision/recall/F1/support (`classification_report`), one-vs-rest ROC-AUC per class + macro | same |
 | 6.3 | Plots: confusion matrix (counts **and** row-normalised), per-class recall bar chart comparing A vs B | same + `02_results.ipynb` |
 | 6.4 | "Always-nv" dummy baseline (`sklearn.dummy.DummyClassifier`) metrics, kept for contrast in the README | `02_results.ipynb` |
@@ -161,7 +161,7 @@ saliency maps.
 
 | Step | Task | Files |
 |---|---|---|
-| 7.1 | `src/gradcam.py`: `explain(model, pil_img, target_class=None) -> (overlay_np, probs)` using `pytorch_grad_cam.GradCAM`. Target layer for timm EfficientNet-B0: `model.conv_head` (check by printing the model; `model.blocks[-1]` also works). | `src/gradcam.py` |
+| 7.1 | `src/gradcam.py`: `explain(model, pil_img, target_class=None) -> (overlay_np, probs, heatmap)` using `pytorch_grad_cam.GradCAM`. Target layer for timm EfficientNet-B0: `model.bn2` (the map after conv_head + BN + SiLU, D20). | `src/gradcam.py` |
 | 7.2 | Use the **val/test transform** for the model input, and overlay the CAM on the resized original (`show_cam_on_image`) | same |
 | 7.3 | Notebook grid: per class, 2 correct and 2 wrong predictions → original, heatmap, predicted/true labels | `notebooks/03_gradcam.ipynb` |
 | 7.4 | Look for shortcut learning: does the model focus on rulers, ink marks, hair or dark vignette corners instead of the lesion? Write your observations down. | same |
@@ -206,5 +206,5 @@ and a heatmap in about 1–2 s on CPU.
 |---|---|
 | 10.1 | README: problem, dataset, leakage-safe split, approach, the results table (dummy / A / B / extras), confusion matrix, Grad-CAM figure, demo GIF or link, how to run it, limitations, disclaimer |
 | 10.2 | Limitations section: one dataset, mostly lighter skin tones, dermoscopic images (not phone photos), internal test split |
-| 10.3 | Fill in the resume line with the real numbers: *"Fine-tuned an EfficientNet on 10,015 skin lesion images (HAM10000), using class weighting to raise melanoma recall from X% to Y%, with Grad-CAM explanations and a live demo."* |
+| 10.3 | Fill in the resume line with the real numbers, claiming only what the test data supports (see PROGRESS.md and D22: class weighting did not help; the val-tuned threshold raised melanoma recall 71% -> 79%) |
 | 10.4 | Final clean-up: `pytest` passes, the configs are committed, the commands in CLAUDE.md are verified |

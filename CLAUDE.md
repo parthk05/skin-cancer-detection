@@ -52,7 +52,12 @@ Every change to code, commands, layout or a decision updates the docs **in the s
 Phases 0 (environment) and 1 (download + EDA, `notebooks/01_eda.ipynb`) are done. Phase 2 (lesion-level split) is done: `data/splits/*.csv` are frozen, don't regenerate them.
 Phase 3 (Dataset + transforms, `src/data.py`) is done.
 Phase 4 (model + training loop, `src/model.py`, `src/train.py`, `configs/`) is done.
-Next: Phase 5 (Experiments A and B on Kaggle).
+Phase 5 (Experiments A and B on Kaggle, curves in `notebooks/02_results.ipynb`) is done.
+Phase 6 (evaluation) is done: A and B are scored on test, once (`runs/*/metrics_test.json`). Do not re-run the test split.
+Phase 7 (Grad-CAM, `src/gradcam.py`, `notebooks/03_gradcam.ipynb`) is done.
+Phase 8 (Gradio demo, `app/app.py`) is done except the optional Hugging Face deploy (8.5).
+Phase 10 (README, limitations, resume line, clean-up) is done. The core project is complete.
+Optional: Phase 9 extras (e.g. several seeds per model, TTA, metadata fusion) and the Hugging Face deploy (8.5).
 
 ## Non-negotiable ML rules for this repo
 
@@ -92,7 +97,7 @@ configs/            base.yaml + {local,kaggle}/{env,baseline,weighted}.yaml (env
 data/               raw/ and processed/ gitignored; splits/*.csv COMMITTED
 notebooks/          01_eda, 02_results, 03_gradcam (local), kaggle_train (runs on Kaggle GPU)
 src/                importable code: config, data, split, model, train, evaluate, gradcam, utils
-scripts/            CLI entry points: download_data, make_splits, preprocess
+scripts/            CLI entry points: download_data, make_splits, preprocess, kaggle_run
 app/                Gradio demo (app.py)
 tests/              pytest: split leakage, dataset shapes, label mapping
 runs/               (gitignored) one folder per experiment: config, checkpoints, metrics, plots
@@ -116,13 +121,15 @@ python -m scripts.preprocess             # cache 256px copies in data/processed/
 
 # train / evaluate
 python -m src.train --config configs/local/weighted.yaml --fast-dev-run   # local CPU smoke test
-# full training runs on Kaggle (notebooks/kaggle_train.ipynb):
-#   python -m src.train --config configs/kaggle/weighted.yaml
-kaggle kernels output <user>/skin-cancer-train -p runs/                   # pull results back
-python -m src.evaluate --run runs/<run_name> --split val
+# full training runs on Kaggle (push to GitHub first; see docs/KAGGLE.md):
+python -m scripts.kaggle_run --smoke                                      # setup check
+python -m scripts.kaggle_run                                              # experiments A and B
+kaggle kernels output <user>/skin-cancer-train -p kaggle_output           # pull results back
+python -m src.evaluate --run runs/<run_name> --split val   # reads data/raw (configs/local/eval.yaml); test is scored once
 
 # demo & tests
-python app/app.py
+python -m scripts.make_examples                 # 1 test image per class -> app/examples/
+python app/app.py                               # needs runs/exp_a_baseline/best.pt (not in git)
 pytest -q
 ```
 

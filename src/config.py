@@ -13,6 +13,17 @@ RUNS_DIR = ROOT / "runs"
 CLASSES = ["akiec", "bcc", "bkl", "df", "mel", "nv", "vasc"]
 CLASS_TO_IDX = {name: i for i, name in enumerate(CLASSES)}
 
+# Readable names for the demo and the README (same order as CLASSES).
+FULL_NAMES = {
+    "akiec": "Actinic keratosis / intraepithelial carcinoma",
+    "bcc": "Basal cell carcinoma",
+    "bkl": "Benign keratosis-like lesion",
+    "df": "Dermatofibroma",
+    "mel": "Melanoma",
+    "nv": "Melanocytic nevus (common mole)",
+    "vasc": "Vascular lesion",
+}
+
 
 def load_config(path):
     """Read a YAML config. `extends: <file>` pulls in a base config first.

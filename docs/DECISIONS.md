@@ -82,4 +82,79 @@ Format: **ID: Decision** · Date · Status · Context → Choice → Why → Alt
 - Why: B's loss is class-weighted and A's isn't, so the two loss values are on different scales.
   Model selection uses val balanced accuracy in both.
 
+**D15: Start Kaggle runs from the PC with `scripts/kaggle_run.py`** · 2026-12-15 · Accepted
+- Why: No manual notebook setup, and the settings are recorded in code. The username comes from the
+  login, so it isn't in the repo. Notebooks are private.
+- A and B run one after the other in one session, so they share a commit and GPU type.
+- Accelerator: T4, because current PyTorch builds no longer support the P100.
+
+**D16: Result of Exp A vs B (validation, seed 42)** · 2026-12-15 · Accepted
+- Both runs: 13 epochs (early stop, patience 5), best.pt at epoch 8, Kaggle T4, commit 9151532,
+  notebook skin-cancer-train v2.
+- A baseline: val bal-acc 0.652, acc 0.814, mel recall 0.72. B weighted: bal-acc 0.709, acc 0.771,
+  mel recall 0.72.
+- Reading: weighting gives about +6 points of balanced accuracy at a cost of about 4 points of accuracy.
+  Mel recall is tied at the best epoch and swings widely between epochs (167 val mel images, one seed),
+  so no "X% -> Y%" claim yet. Decide on test numbers and per-class recall in Phase 6, not on this.
+- Both overfit (train loss falls, val loss rises), so best.pt is chosen by val balanced accuracy.
+- Possible later experiments (one change each, Phase 9): stronger regularisation, a lower LR, a weighted sampler.
+
+**D17: Evaluate on the original images, not the 256px cache** · 2026-12-15 · Accepted
+- Evidence: scoring run A's best.pt on val gave bal-acc 0.620 on `data/processed` but 0.652 on `data/raw`,
+  which exactly matches the Kaggle training log (the Kaggle runs read the originals). B: 0.688 vs 0.709.
+- Why it matters: the small classes (df n=24, vasc n=22) flip with a few predictions, so tiny pixel
+  differences from the JPEG re-compression (D12) move balanced accuracy by about 3 points.
+- Choice: `configs/local/eval.yaml` (image_root `data/raw`) is the default for `src.evaluate`. The cache stays fine
+  for local debugging only. Train and evaluate on the same pixels.
+- Takeaway: with val this small, differences of a point or two between runs are within noise.
+
+**D18: What weighting changed (val, per class)** · 2026-12-15 · Accepted
+- B raised recall on the rare classes (akiec 0.49 -> 0.70, bcc 0.68 -> 0.80, df 0.38 -> 0.62) and lowered it on
+  nv (0.90 -> 0.81). Macro AUC fell slightly (0.955 -> 0.934), and macro-F1 is about equal (0.68 vs 0.67).
+- Mel recall is tied at 0.72, but the errors moved: fewer mel -> nv (23% -> 14%), more mel -> bkl (6% -> 11%).
+  The cost is precision: 112 nv images are called mel by B (mel precision 0.53 -> 0.45).
+- So weighting here trades precision for recall on rare classes without separating mel from its look-alikes.
+  The mel-vs-nv/bkl boundary is the hard part. Candidate next steps are in Phase 9 (threshold 6.5, TTA, bigger model).
+
+**D19: Mel operating point, and the final A vs B test result** · 2026-12-15 · Accepted
+- Mel threshold: chosen on val as the highest p(mel) cutoff with val mel recall >= 0.80 (A 0.212, B 0.265), then frozen.
+  Test mel recall was 0.790 for both runs, so it transfers. Cost: mel precision 0.49 -> 0.42 (A), 0.40 -> 0.37 (B).
+- Test (scored once): A baseline bal-acc 0.709, macro-F1 0.707, mel recall 0.713. B weighted bal-acc 0.685, macro-F1 0.634,
+  mel recall 0.689. **B did not beat A on test**, which reverses the val ranking (D16/D18: B +6 points).
+- Interpretation: with 20 to 170 test images per rare class and one seed per run, the A vs B gap is mostly noise
+  (167 mel images: a 95% interval of about +/-7 points on recall). The honest conclusion is "class weighting gave no
+  reliable gain here". B trades nv recall (0.87 -> 0.77) for akiec/bcc recall and lower precision.
+- Resume line: do NOT claim weighting raised melanoma recall. What is supported is "a validation-tuned decision threshold raised
+  test melanoma recall from 71% to 79%, at lower precision (49% -> 42%)".
+- Main model for the demo (Phase 8): A baseline, because it is the best on test balanced accuracy and macro-F1. Note this is
+  chosen after seeing test, so treat test numbers for A as slightly optimistic. Selection is between two models only.
+- Follow-ups (Phase 9, one change each): more seeds to measure noise, TTA, a bigger backbone.
+
+**D20: Grad-CAM design** · 2026-12-15 · Accepted
+- Model: run A (`exp_a_baseline`), see D19. Images: val only, random with a fixed seed (not hand-picked, no test images).
+- Target layer: `model.bn2` (the 1280x7x7 map after conv_head + BN + SiLU, which the classifier pools), not `conv_head` as the plan said,
+  because the activation is part of what the classifier sees.
+- `explain()` returns (overlay, probs, heatmap), a third value over the plan, so notebooks can compute statistics on the heatmap.
+- Shortcut check: edge-heat share (heat outside the central 60% box; 0.64 = uniform). Result: 0.12-0.34, so no sign of border reliance on
+  300 val images. This does not rule out shortcuts near the lesion. Findings are in `notebooks/03_gradcam.ipynb`.
+
+**D21: Demo design** · 2026-12-15 · Accepted
+- Model: run A (D19), loaded once on CPU from `runs/exp_a_baseline/best.pt` (override with `--run`). Weights are not in git (`*.pt` is ignored),
+  so a fresh clone must copy or train one before `python app/app.py` works.
+- No preprocessing of its own: the app calls `src.gradcam.explain`, which uses the same Resize(256) + CenterCrop(224) + ImageNet
+  normalisation as evaluation, so the demo matches the reported numbers.
+- Output is the raw argmax distribution (top 3). The val-tuned mel threshold (D19) is not applied in the demo.
+- Examples: one random test image per class (seed 42), copied by `scripts/make_examples.py`. They are shown as they came; 5 of 7 are
+  classified correctly (bcc -> nv and bkl -> mel are wrong), and the errors were kept on purpose.
+- Disclaimer sits at the top of the page, as the project rules require.
+
+**D22: Final outcome against the plan's targets** · 2026-12-15 · Accepted
+- Balanced accuracy on test 0.709 (target >= 0.75): **not met**. Melanoma recall 0.713 (target >= 0.70): met, but not "clearly higher than the
+  baseline", because the baseline is the better model (D19).
+- Deliverable "melanoma recall X% -> Y% from class weighting": **not supported** by the test data. The supported claim is the val-tuned
+  threshold: 71% -> 79% melanoma recall at 49% -> 42% precision.
+- Phase 9 (metadata fusion, TTA, ISIC comparison, more seeds) was **not done**; it is optional. The most informative next step would be several
+  seeds per model, to measure the noise behind the A-vs-B gap.
+- The README reports all of this as it is, including the missed target.
+
 <!-- Add new decisions below, e.g. results of Exp A/B, threshold choice, fusion design. -->

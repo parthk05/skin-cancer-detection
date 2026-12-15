@@ -70,3 +70,37 @@ able to explain it in an interview.
 - **Checkpoints:** `best.pt` is for evaluation and the demo; `last.pt` also stores the optimiser so
   training can resume.
 - **Self-check:** why is early stopping based on validation and not on training loss?
+
+### Phase 6: evaluation
+- **Confusion matrix:** rows are the true class, columns the prediction. The diagonal of the row-normalised
+  version is each class's recall. Read a row to see where one class's errors go.
+- **Precision vs recall:** recall = of the real melanomas, how many we caught. Precision = of the images we
+  called melanoma, how many really were. Weighting trades precision for recall on the rare classes.
+- **Balanced accuracy vs accuracy:** "always nv" scores 66% accuracy but 14% balanced accuracy.
+- **ROC-AUC (one-vs-rest):** how well the probability of class k ranks k above everything else, independent of
+  any threshold. It can stay high while recall at the argmax threshold is poor.
+- **Same pixels in train and eval:** re-compressed JPEGs moved val balanced accuracy by about 3 points (D17).
+  Small classes make balanced accuracy noisy.
+- **Operating point:** a threshold on p(mel) trades precision for recall without retraining. Choose it on val, freeze it,
+  then report it on test.
+- **Val vs test disagreement:** B won on val and lost on test. With small classes and one seed, differences of a few
+  points are noise, so don't pick a winner from one split.
+- **Self-check:** B moved mel errors from nv to bkl, so mel recall did not change. Why does weighting by class
+  frequency not help separate mel from its look-alikes?
+
+### Phase 7: Grad-CAM
+- **How it works:** take the last conv feature maps, weight each map by the average gradient of the class score with respect to it,
+  sum them and keep the positive part. The 7x7 result is upsampled over the image.
+- **What it can and cannot tell you:** it shows where evidence came from, not why. It is coarse, and a centred heatmap
+  is partly expected because HAM10000 lesions are centred.
+- **Shortcut learning:** a model can be right for the wrong reasons (rulers, ink, vignette). We measured edge-heat share
+  (0.12-0.34 vs 0.64 for uniform) and saw none on this sample, which is weak evidence of absence.
+- **Errors vs attention:** the wrong predictions still looked at the lesion, so the errors are ambiguity (mel vs nv/bkl), not distraction.
+- **Self-check:** why do we pick the examples at random with a fixed seed instead of choosing nice-looking ones?
+
+### Phase 8: demo
+- **Train/serve parity:** the demo must preprocess exactly like evaluation. Reusing `explain()` and the val transform means there is
+  one code path, so the demo cannot drift from the reported metrics.
+- **Load once:** the model is loaded at startup and closed over by the handler, not reloaded per request.
+- **Honest examples:** random examples include wrong answers, which is what a user should see.
+- **Self-check:** why does an unsure prediction (e.g. mel at 0.32) matter more for a screening-style tool than the top label alone?
